@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculator">
+
+  <!-- MENU -->
+<div class="top-bar">
+  <button id="toggleBtn" onclick="toggleScientific()">🧪</button>
+</div>
+<div id="history-list"></div>
+
+  <!-- DISPLAY -->
+  <div class="display" id="display">0</div>
+
+  <!-- NORMAL BUTTONS -->
+  <div class="buttons" id="normal">
+    <button onclick="clearDisplay()">AC</button>
+    <button onclick="append('%')">%</button>
+    <button onclick="backspace()">⌫</button>
+    <button onclick="append('/')">÷</button>
+
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button onclick="append('*')">×</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button onclick="append('-')">−</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button onclick="append('+')">+</button>
+
+    <button onclick="append('0')">0</button>
+    <button onclick="append('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+
+  <!-- SCIENTIFIC (hidden) -->
+  <div class="buttons" id="scientific" style="display:none;">
+    <button onclick="append('Math.sin(')">sin</button>
+    <button onclick="append('Math.cos(')">cos</button>
+    <button onclick="append('Math.tan(')">tan</button>
+    <button onclick="append('Math.sqrt(')">√</button>
+
+    <button onclick="append('Math.log10(')">log</button>
+    <button onclick="append('Math.log(')">ln</button>
+    <button onclick="append('Math.PI')">π</button>
+    <button onclick="append('Math.E')">e</button>
+  </div>
+<div id="converter" style="display:none;">
+  <div id="converter" style="display:none;">
+
+  <h3>Unit Converter</h3>
+
+  <input type="number" id="inputValue" placeholder="Enter value">
+
+  <select id="fromUnit">
+    <option value="cm">cm</option>
+    <option value="m">m</option>
+    <option value="km">km</option>
+  </select>
+
+  <select id="toUnit">
+    <option value="cm">cm</option>
+    <option value="m">m</option>
+    <option value="km">km</option>
+  </select>
+
+  <button onclick="convert()">Convert</button>
+
+  <div id="result"></div>
+
+</div>
+
+  <!-- CATEGORY MENU -->
+  <div id="converter-menu" class="grid">
+
+    <div class="card" onclick="openConverter('length')">📏 Length</div>
+    <div class="card" onclick="openConverter('weight')">⚖️ Weight</div>
+    <div class="card" onclick="openConverter('temp')">🌡️ Temperature</div>
+    <div class="card" onclick="openConverter('speed')">🚗 Speed</div>
+
+  </div>
+
+  <!-- ACTUAL CONVERTER -->
+  <div id="converter-screen" style="display:none;">
+
+    <button onclick="goBack()">⬅ Back</button>
+
+    <input type="number" id="inputValue" placeholder="Enter value">
+
+    <select id="fromUnit"></select>
+    <select id="toUnit"></select>
+
+    <div id="result"></div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
